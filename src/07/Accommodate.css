@@ -1,0 +1,69 @@
+/* ===== 전체 컨테이너 ===== */
+.accommodate {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 24px 28px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    text-align: center;
+}
+
+/* 현재 인원 표시 문구 */
+.accommodate p {
+    font-size: 18px;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+/* ===== 공통 버튼 스타일 ===== */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* 마우스를 눌렀을 때 살짝 눌리는 느낌 */
+.btn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* ===== 입장 버튼 (초록) ===== */
+.btn-enter {
+    background-color: #2e9e5b;
+}
+
+.btn-enter:hover:not(:disabled) {
+    background-color: #25824a;
+}
+
+/* ===== 퇴장 버튼 (빨강) ===== */
+.btn-exit {
+    background-color: #d9534f;
+}
+
+.btn-exit:hover:not(:disabled) {
+    background-color: #b9433f;
+}
+
+/* ===== 비활성화 상태 (정원 초과 시 입장 버튼) ===== */
+.btn:disabled {
+    background-color: #bdbdbd;
+    cursor: not-allowed;
+}
+
+/* ===== 정원 초과 경고 메시지 ===== */
+.accommodate .full-message {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #fdecea;
+    color: #c0392b;
+    font-weight: 600;
+}

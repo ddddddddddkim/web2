@@ -1,0 +1,14 @@
+.wrapper {
+    width: 40%;
+    margin: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    border: 1px solid grey;
+    border-radius: 20px;
+}
+
+.messageText {
+    color: magenta;
+    font-size: 20px;
+}
