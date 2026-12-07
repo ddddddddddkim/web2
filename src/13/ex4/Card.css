@@ -1,0 +1,16 @@
+.Card {
+    margin: 8px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: var(--card-background, #ffffff);
+}
+
+.Card-title {
+    margin: 0 0 12px;
+    font-size: 28px;
+}
+
+.Card p {
+    margin: 8px 0;
+    line-height: 1.6;
+}

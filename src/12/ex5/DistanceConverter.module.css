@@ -1,0 +1,40 @@
+.inputField {
+    min-width: 0;
+    margin: 20px 0;
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgb(15 23 42 / 5%);
+}
+
+.inputField legend {
+    padding: 0 10px;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.inputField input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 18px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inputField input::placeholder {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.inputField input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 20%);
+}

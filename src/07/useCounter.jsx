@@ -5,7 +5,7 @@ function useCounter(initialValue){
     const [count, setcount] = useState(initialValue);
 
     const increaseCount = () => {
-        setcount((count) => count+1);
+        setcount((count) => Math.min(count+1, 10));
     };
 
     const decreaseCount = () => {

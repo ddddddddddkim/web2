@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    background: #f1f5f9;
+    font-family: system-ui, sans-serif;
+}
+
+.temperature-converter {
+    box-sizing: border-box;
+    width: min(100% - 32px, 400px);
+    margin: 60px auto;
+    padding: 32px;
+    border-radius: 20px;
+    background: white;
+    color: #1e293b;
+    box-shadow: 0 12px 32px rgb(15 23 42 / 10%);
+}
+
+.temperature-converter h2 {
+    margin: 0 0 24px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.temperature-converter label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.temperature-converter input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 16px;
+}
+
+.temperature-converter input:focus {
+    outline: 3px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+.temperature-converter p {
+    margin: 24px 0 0;
+    padding: 16px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
