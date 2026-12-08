@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DH BREW 카페 홈페이지 React 구현 — 기말고사 과제 보고서</title>
+  <style>
+    :root { --ink:#35291f; --muted:#6d6259; --accent:#815534; --line:#dfd3c5; --paper:#fffdf9; --soft:#f3ece2; }
+    * { box-sizing:border-box; }
+    html { background:#e5e0d8; }
+    body { margin:0; color:var(--ink); font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif; font-size:10pt; line-height:1.65; word-break:keep-all; overflow-wrap:break-word; }
+    .page { width:210mm; height:297mm; padding:16mm 18mm 19mm; margin:8mm auto; background:var(--paper); position:relative; break-after:page; page-break-after:always; }
+    .page:last-child { break-after:auto; page-break-after:auto; }
+    .running { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:4mm; margin-bottom:8mm; font-size:7.5pt; letter-spacing:.09em; color:var(--muted); }
+    .running strong { letter-spacing:.16em; color:var(--accent); }
+    .kicker { color:var(--accent); font-size:8pt; letter-spacing:.15em; font-weight:700; margin:0 0 3mm; }
+    h1,h2,h3,p { margin:0; }
+    h1 { font-size:26pt; line-height:1.45; letter-spacing:-.055em; }
+    h2 { font-size:22pt; line-height:1.35; letter-spacing:-.055em; margin:0 0 4mm; }
+    h3 { font-size:11pt; line-height:1.4; margin:0 0 2.5mm; }
+    p + p { margin-top:3mm; }
+    .lead { font-size:10.5pt; color:var(--muted); margin-bottom:6mm; }
+    .footer { position:absolute; left:18mm; right:18mm; bottom:10mm; border-top:1px solid var(--line); padding-top:3mm; display:flex; justify-content:space-between; color:var(--muted); font-size:7pt; }
+    .cover { padding-top:28mm; }
+    .cover .brand { font-family:Georgia,serif; font-size:47pt; line-height:1.2; letter-spacing:.04em; margin:17mm 0 8mm; }
+    .cover .brand span { display:block; font-family:'Noto Sans CJK KR',sans-serif; font-size:8pt; letter-spacing:.31em; color:var(--accent); margin-top:5mm; }
+    .cover-rule { width:18mm; height:1.2mm; background:var(--accent); margin:11mm 0; }
+    .cover .subtitle { font-size:11pt; color:var(--muted); margin-top:5mm; }
+    .cover-details { margin-top:23mm; border-top:1px solid var(--line); }
+    .cover-details div { display:grid; grid-template-columns:30mm 1fr; padding:3.8mm 0; border-bottom:1px solid var(--line); }
+    .cover-details dt { color:var(--muted); font-size:9pt; }
+    .cover-details dd { margin:0; font-weight:500; }
+    .cover-details a { color:var(--ink); font-size:9pt; }
+    .cover-bottom { margin-top:9mm; font-size:8pt; letter-spacing:.1em; color:var(--accent); }
+    .columns { display:grid; grid-template-columns:1fr 1fr; gap:7mm; }
+    .block { margin-top:6mm; }
+    .panel { padding:5mm; background:var(--soft); border-left:2px solid var(--accent); }
+    .panel p { font-size:9.2pt; }
+    .small { font-size:8.5pt; color:var(--muted); }
+    .tag { display:inline-block; padding:1mm 2.5mm; background:var(--soft); color:var(--accent); font-size:7.5pt; font-weight:700; margin-right:1.5mm; }
+    figure { margin:0; }
+    figure.desktop { padding:2mm; border:1px solid var(--line); background:#fff; }
+    figure.desktop img { display:block; width:100%; height:116mm; object-fit:contain; object-position:top center; }
+    .menu-page figure.desktop img { height:101mm; }
+    .interaction-page figure.desktop img { height:106mm; }
+    figcaption { color:var(--muted); font-size:7.5pt; padding-top:2.5mm; line-height:1.5; }
+    .image-caption { margin-top:3mm; color:var(--muted); font-size:7.5pt; }
+    .feature-list { margin:0; padding-left:4.5mm; }
+    .feature-list li { margin-bottom:2mm; padding-left:.5mm; }
+    .feature-list li:last-child { margin-bottom:0; }
+    table { border-collapse:collapse; width:100%; font-size:8.7pt; }
+    th,td { padding:3mm 2.5mm; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:var(--soft); font-weight:700; font-size:8pt; color:var(--accent); }
+    .comparison td:first-child { width:25mm; font-weight:700; }
+    .price-table { font-size:8pt; }
+    .price-table th,.price-table td { padding:2mm 2.5mm; }
+    .price-table td span { float:right; color:var(--accent); font-weight:700; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin:5mm 0; }
+    .step { padding-top:3mm; border-top:2px solid var(--accent); }
+    .step strong { font-size:9pt; }
+    .step p { margin-top:2mm; font-size:8.5pt; color:var(--muted); }
+    code { font-family:'DejaVu Sans Mono',monospace; font-size:.88em; }
+    pre { background:var(--soft); margin:3mm 0 0; padding:4mm 5mm; font-size:9pt; line-height:1.7; white-space:pre-wrap; }
+    a { color:var(--accent); text-decoration:none; }
+    .phones { display:flex; justify-content:center; gap:12mm; margin:3mm 0 6mm; }
+    .phones figure { width:65mm; }
+    .phones img { display:block; width:65mm; height:132mm; object-fit:contain; object-position:top center; border:1px solid var(--line); background:white; }
+    .phones figcaption { text-align:center; }
+    .sources { padding:0; list-style:none; font-size:8pt; margin:2mm 0 0; }
+    .sources li { margin:1.5mm 0; }
+    .commit { font-size:11pt; font-weight:700; color:var(--accent); letter-spacing:.05em; }
+    .final-page .block { margin-top:3mm; }
+    .final-page .running { margin-bottom:5mm; }
+    .final-page .lead { margin-bottom:4mm; }
+    .final-page pre { font-size:7.4pt; line-height:1.6; padding:3mm 4mm; }
+    @page { size:A4; margin:0; }
+    @media print {
+      html,body { background:white; }
+      body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .page { margin:0; }
+      a { color:inherit; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover" aria-label="표지">
+    <p class="kicker">웹프로그래밍활용 · 기말고사 과제</p>
+    <div class="brand">DH BREW<span>A CUP OF WARMTH IN ITAEWON</span></div>
+    <div class="cover-rule"></div>
+    <h1>카페 홈페이지<br>React 구현</h1>
+    <p class="subtitle">함수형 컴포넌트로 다시 구성한 홈 · 메뉴 · 문의 페이지</p>
+    <dl class="cover-details">
+      <div><dt>GitHub 주소</dt><dd><a href="https://github.com/ddddddddddkim/web2">https://github.com/ddddddddddkim/web2</a></dd></div>
+      <div><dt>교과목명</dt><dd>웹프로그래밍활용</dd></div>
+      <div><dt>담당교수</dt><dd>민경주</dd></div>
+      <div><dt>학과명</dt><dd>인공지능소프트웨어</dd></div>
+      <div><dt>학번</dt><dd>2601110282</dd></div>
+      <div><dt>성명</dt><dd>김동현</dd></div>
+    </dl>
+    <p class="cover-bottom">FUNCTION COMPONENTS · STATE · RESPONSIVE UI</p>
+  </section>
+
+  <section class="page" aria-label="주제 선정 이유와 구현 개요">
+    <div class="running"><strong>DH BREW</strong><span>01 · PROJECT OVERVIEW</span></div>
+    <p class="kicker">주제 선정 이유와 구현 개요</p>
+    <h2>익숙한 카페 홈페이지를<br>상태를 가진 화면으로</h2>
+    <p class="lead">1학기에 제작한 가상 카페 DH BREW의 정체성과 콘텐츠를 유지하면서, 반복되는 화면을 컴포넌트로 나누고 사용자 조작에 반응하도록 개선하였다.</p>
+    <div class="columns">
+      <div>
+        <h3>주제 선정 이유</h3>
+        <p>기존 과제에서는 평소의 카페에 대한 관심을 바탕으로, 이태원에 있는 가상의 작은 커피숍을 주제로 정했다. 사진·메뉴·가격·방문 정보가 함께 있어 HTML과 CSS의 화면 구성을 연습하기에 적합했다.</p>
+        <p>이번에는 같은 주제를 React로 확장했다. 공통 메뉴 카드의 재사용, 메뉴 분류와 검색, 문의 내용 확인처럼 함수형 컴포넌트와 상태 관리의 효과를 직접 보여줄 수 있기 때문이다.</p>
+      </div>
+      <div class="panel">
+        <h3>구현 범위</h3>
+        <p><strong>홈</strong> — 카페 소개·추천 메뉴·방문 정보</p>
+        <p><strong>메뉴</strong> — 12종 메뉴·분류·검색·초기화</p>
+        <p><strong>문의</strong> — 매장 정보·입력 검증·내용 미리보기</p>
+        <p class="small">대표 페이지 3개를 모두 React 함수형 컴포넌트로 구현하였다.</p>
+      </div>
+    </div>
+    <div class="block">
+      <h3>기존 HTML 페이지와 React 구현의 대응</h3>
+      <table class="comparison">
+        <thead><tr><th>기존 페이지</th><th>React 경로</th><th>주요 개선</th></tr></thead>
+        <tbody>
+          <tr><td>index.html</td><td><code>#/</code> · 홈</td><td>공통 레이아웃과 추천 메뉴 카드 재사용</td></tr>
+          <tr><td>menu.html</td><td><code>#/menu</code> · 메뉴</td><td>배열 기반 출력, 분류·검색 결과 즉시 반영</td></tr>
+          <tr><td>contact.html</td><td><code>#/contact</code> · 문의</td><td>입력 상태 관리, 유효성 확인, 내용 미리보기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="block">
+      <h3>컴포넌트 구성과 데이터 흐름</h3>
+      <p><code>src/final/CafeApp.jsx</code>를 중심으로 현재 경로에 맞는 페이지를 표시한다. 공통 헤더·푸터·메뉴 카드를 분리하고, 메뉴 객체를 <code>props</code>로 전달한다. 메뉴 목록은 <code>map()</code>으로 출력하며, 입력과 선택 상태는 <code>useState</code>로 관리한다.</p>
+      <p class="small">URL의 해시 변경을 구독하므로 새로고침과 브라우저 뒤로 가기·앞으로 가기에서도 현재 페이지를 유지할 수 있다.</p>
+    </div>
+    <div class="footer"><span>웹프로그래밍활용 · 김동현</span><span>02 / 08</span></div>
+  </section>
+
+  <section class="page" aria-label="홈 페이지 화면과 설명">
+    <div class="running"><strong>DH BREW</strong><span>02 · HOME</span></div>
+    <p class="kicker">구현 페이지 ①</p>
+    <h2>홈 — 카페의 첫인상과 안내</h2>
+    <p class="lead">카페의 분위기를 먼저 전달하고, 메뉴 확인과 방문 정보로 자연스럽게 이어지도록 구성하였다.</p>
+    <figure class="desktop"><img src="screenshots/home-desktop.png" alt="React로 구현한 DH BREW 홈 페이지 데스크톱 화면"></figure>
+    <p class="image-caption">화면 1. 홈 페이지 상단 캡처 · <code>#/</code> · 데스크톱 1440 × 1000</p>
+    <div class="columns block">
+      <div>
+        <h3>구현 기술</h3>
+        <ul class="feature-list">
+          <li>홈 화면을 함수형 컴포넌트로 구성하고 공통 헤더·푸터를 함께 사용하였다.</li>
+          <li>추천 메뉴는 공통 메뉴 데이터와 카드 컴포넌트를 이용하여 표시하였다.</li>
+          <li>메뉴 보기와 문의 링크는 해시 경로로 연결하여 React 안에서 페이지를 전환한다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>UI 편의성</h3>
+        <ul class="feature-list">
+          <li>갈색과 크림색을 사용해 기존 홈페이지의 따뜻한 분위기를 유지하였다.</li>
+          <li>사진·제목·설명·주요 버튼의 순서를 분명하게 하여 다음 행동을 쉽게 찾게 했다.</li>
+          <li>추천 메뉴와 영업 정보를 홈에서도 확인할 수 있어 방문 전 탐색을 줄인다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel block"><p><strong>콘텐츠의 일관성</strong> — 카페 이름, 이태원이라는 설정, 추천 메뉴와 가격을 기존 과제에서 이어받았다. 영업일 표시는 월요일 휴무와 충돌하지 않도록 화요일~일요일로 안내한다.</p></div>
+    <div class="footer"><span>웹프로그래밍활용 · 김동현</span><span>03 / 08</span></div>
+  </section>
+
+  <section class="page menu-page" aria-label="메뉴 페이지 화면과 설명">
+    <div class="running"><strong>DH BREW</strong><span>03 · MENU</span></div>
+    <p class="kicker">구현 페이지 ②</p>
+    <h2>메뉴 — 한눈에 비교하는 12가지 선택</h2>
+    <p class="lead">사진과 일러스트, 이름, 설명, 가격을 동일한 형식으로 보여주고, 원하는 종류를 바로 찾을 수 있게 하였다.</p>
+    <figure class="desktop"><img src="screenshots/menu-desktop.png" alt="전체 분류가 선택된 DH BREW 메뉴 페이지"></figure>
+    <p class="image-caption">화면 2. 메뉴 페이지 상단 캡처 · <code>#/menu</code> · 전체 메뉴 12종 중 첫 화면</p>
+    <div class="columns block">
+      <div><h3>구현 기술</h3><p>메뉴의 이름·분류·설명·가격을 객체 배열로 관리한다. 공통 카드에 <code>props</code>로 전달하고 <code>map()</code>으로 출력하여 메뉴 추가와 가격 수정 시 중복 마크업 수정을 줄였다.</p></div>
+      <div><h3>UI 편의성</h3><p>카드마다 정보의 위치와 가격 표기 형식을 통일했다. 화면 너비에 따라 열 수가 달라지므로 데스크톱에서는 비교하기 쉽고, 모바일에서는 내용이 읽기 편한 크기로 표시된다.</p></div>
+    </div>
+    <div class="block">
+      <h3>기존 과제에서 유지한 메뉴와 가격</h3>
+      <table class="price-table">
+        <thead><tr><th>커피</th><th>음료</th><th>디저트</th></tr></thead>
+        <tbody>
+          <tr><td>아메리카노 <span>4,500원</span></td><td>핫초코 <span>6,000원</span></td><td>바스크 치즈케이크 <span>6,500원</span></td></tr>
+          <tr><td>카페라떼 <span>5,000원</span></td><td>자몽에이드 <span>6,500원</span></td><td>브라우니 <span>5,000원</span></td></tr>
+          <tr><td>바닐라라떼 <span>5,500원</span></td><td>유자차 <span>5,500원</span></td><td>크로플 <span>7,500원</span></td></tr>
+          <tr><td>콜드브루 <span>5,500원</span></td><td>레모네이드 <span>6,000원</span></td><td>마들렌 <span>3,500원</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"><span>웹프로그래밍활용 · 김동현</span><span>04 / 08</span></div>
+  </section>
+
+  <section class="page interaction-page" aria-label="메뉴 분류와 검색 기능 설명">
+    <div class="running"><strong>DH BREW</strong><span>04 · INTERACTION</span></div>
+    <p class="kicker">메뉴 페이지의 상태 관리</p>
+    <h2>분류와 검색으로 원하는 메뉴 찾기</h2>
+    <p class="lead">React의 상태가 바뀌면 화면에 표시되는 목록과 결과 개수가 함께 갱신된다.</p>
+    <figure class="desktop"><img src="screenshots/menu-filter.png" alt="메뉴 분류 또는 검색 조건을 적용한 결과 화면"></figure>
+    <p class="image-caption">화면 3. 메뉴 조건 적용 화면 · 선택 상태와 검색 결과를 같은 화면에서 확인</p>
+    <div class="steps">
+      <div class="step"><strong>01 · 입력과 선택</strong><p>전체·커피·음료·디저트 버튼과 검색 입력으로 원하는 조건을 정한다.</p></div>
+      <div class="step"><strong>02 · 상태와 필터</strong><p>선택 분류와 검색어를 상태로 저장하고 두 조건을 함께 적용한다.</p></div>
+      <div class="step"><strong>03 · 결과 갱신</strong><p>조건에 맞는 카드와 결과 개수가 새로고침 없이 갱신된다.</p></div>
+    </div>
+    <div class="columns block">
+      <div>
+        <h3>구현 기술</h3>
+        <p><code>useState</code>로 분류와 검색어를 관리한다. <code>filter()</code>로 표시할 메뉴를 계산하고 <code>map()</code>으로 카드를 출력한다. 영문 검색에서는 대소문자를 구분하지 않으며 앞뒤 공백을 정리한다.</p>
+      </div>
+      <div>
+        <h3>UI 편의성</h3>
+        <p>선택된 분류를 시각적으로 구분하고 결과 개수를 알려준다. 결과가 없을 때도 안내 문구와 초기화 동작을 제공해 사용자가 다음 행동을 알 수 있게 한다.</p>
+      </div>
+    </div>
+    <div class="panel block"><p><strong>접근성</strong> — 검색창에 명확한 이름을 제공하고, 분류 선택 상태는 보조기술에서도 확인할 수 있도록 표현한다. 결과 개수는 상태 영역으로 알리며 버튼은 키보드로 조작할 수 있다.</p></div>
+    <div class="footer"><span>웹프로그래밍활용 · 김동현</span><span>05 / 08</span></div>
+  </section>
+
+  <section class="page" aria-label="문의 페이지 화면과 설명">
+    <div class="running"><strong>DH BREW</strong><span>05 · CONTACT</span></div>
+    <p class="kicker">구현 페이지 ③</p>
+    <h2>문의 — 방문 안내와 입력 내용 확인</h2>
+    <p class="lead">매장 정보와 문의 양식을 함께 제공하고, 작성한 내용을 화면에서 확인할 수 있게 하였다.</p>
+    <figure class="desktop"><img src="screenshots/contact-desktop.png" alt="DH BREW 문의 페이지의 매장 정보와 문의 양식"></figure>
+    <p class="image-caption">화면 4. 문의 페이지 캡처 · <code>#/contact</code> · 주소·영업시간·문의 양식</p>
+    <div class="columns block">
+      <div>
+        <h3>구현 기술</h3>
+        <ul class="feature-list">
+          <li>이름·이메일·문의 내용을 상태와 연결한 제어 입력으로 구성하였다.</li>
+          <li>필수 입력과 이메일 형식을 확인하며 공백만 입력한 내용도 검증한다.</li>
+          <li>기본 전송을 막고, 작성 내용을 React 상태에 반영하여 미리보기를 표시한다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>UI 편의성</h3>
+        <ul class="feature-list">
+          <li>입력란마다 보이는 라벨을 연결해 무엇을 입력해야 하는지 명확하게 했다.</li>
+          <li>영업시간과 정기휴무를 함께 표시하여 방문 정보를 빠르게 확인하게 했다.</li>
+          <li>작성 내용 확인 후 미리보기로 이동해 입력 결과를 바로 살펴볼 수 있다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel block"><p><strong>구현 범위</strong> — 이 홈페이지는 가상 카페를 소개하는 학습용 프로젝트다. 문의 양식은 입력 검증과 미리보기를 시연하며, 실제 메일 전송·서버 저장·매장 접수는 수행하지 않는다.</p></div>
+    <div class="footer"><span>웹프로그래밍활용 · 김동현</span><span>06 / 08</span></div>
+  </section>
+
+  <section class="page" aria-label="모바일 화면과 접근성">
+    <div class="running"><strong>DH BREW</strong><span>06 · RESPONSIVE DESIGN</span></div>
+    <p class="kicker">UI 편의성과 접근성</p>
+    <h2>작은 화면에서도 읽고 조작하기 쉽게</h2>
+    <p class="lead">같은 콘텐츠를 화면 너비에 맞춰 재배치하고, 마우스와 키보드 모두로 사용할 수 있도록 하였다.</p>
+    <div class="phones">
+      <figure><img src="screenshots/mobile-home.png" alt="너비 390픽셀에서 표시한 모바일 홈 화면"><figcaption>화면 5. 모바일 홈 · 390 × 844</figcaption></figure>
+      <figure><img src="screenshots/mobile-menu.png" alt="너비 390픽셀에서 표시한 모바일 메뉴 화면"><figcaption>화면 6. 모바일 메뉴 · 390 × 844</figcaption></figure>
+    </div>
+    <div class="columns">
+      <div>
+        <h3>반응형 구성</h3>
+        <p>CSS 미디어 쿼리로 여백, 글자 크기, 카드 배치를 조정한다. 여러 열의 콘텐츠는 좁은 화면에서 세로로 재배치하며, 검색과 분류 버튼도 화면 너비에 맞게 표시한다.</p>
+      </div>
+      <div>
+        <h3>접근성을 위한 처리</h3>
+        <p>현재 페이지 표시, 본문 바로가기, 키보드 포커스 표시, 이미지 대체 텍스트와 폼 라벨을 제공한다. 페이지가 바뀌면 문서 제목과 본문 초점을 함께 관리한다.</p>
+      </div>
+    </div>
+    <div class="panel block"><p><strong>읽기 흐름</strong> — 제목과 본문을 구분하고 정보 사이에 충분한 여백을 두었다. 색상 변화만으로 기능을 설명하지 않고 버튼 문구·선택 상태·결과 안내를 함께 제공한다.</p></div>
+    <div class="footer"><span>웹프로그래밍활용 · 김동현</span><span>07 / 08</span></div>
+  </section>
+
+  <section class="page final-page" aria-label="검증과 실행 방법 및 출처">
+    <div class="running"><strong>DH BREW</strong><span>07 · VALIDATION & REFERENCES</span></div>
+    <p class="kicker">실행 · 동작 확인 · 출처</p>
+    <h2>구현 확인과 제출 구성</h2>
+    <p class="lead">배포 빌드·자동 테스트 5개·브라우저 동작 검사를 통과했다. 360·390·768·1440px에서 세 페이지의 가로 넘침이 없음을 확인했다.</p>
+    <div class="columns">
+      <div>
+        <h3>실행 방법</h3>
+        <p class="small">저장소를 내려받은 뒤 프로젝트 루트에서 실행한다.</p>
+        <pre><code>npm ci
+npm start
+npm run build
+npm test -- --watchAll=false --runInBand
+npm run report</code></pre>
+        <p class="small" style="margin-top:2mm">개발 서버: <code>http://localhost:3000</code><br>배포용 파일: <code>build/</code><br>브라우저 미설치 시 <code>npx playwright install chromium</code>을 먼저 실행한다. 보고서 생성은 앱 서버 실행 중 다른 터미널에서 진행한다.</p>
+      </div>
+      <div>
+        <h3>제출 구성</h3>
+        <p>수업용 <strong>web2</strong> 저장소에 React 소스와 보고서를 정리한다. 보고서는 화면 캡처를 포함한 PDF 파일로 제출한다.</p>
+        <p class="small">과제에 지정된 커밋 메시지</p>
+        <p class="commit">★ 기말고사과제 ★</p>
+      </div>
+    </div>
+    <div class="block" id="verification">
+      <h3>동작 확인 결과 · 전체 통과</h3>
+      <table>
+        <thead><tr><th style="width:28mm">대상</th><th>확인 내용</th></tr></thead>
+        <tbody>
+          <tr><td>페이지 전환</td><td>홈·메뉴·문의 이동, 직접 경로 접근, 새로고침, 뒤로 가기</td></tr>
+          <tr><td>메뉴 탐색</td><td>전체 12종, 분류별 결과, 한글·영문 검색, 결과 없음, 초기화</td></tr>
+          <tr><td>문의 양식</td><td>필수 입력·이메일 형식·공백 검증, 정상 입력 내용 미리보기</td></tr>
+          <tr><td>화면과 조작</td><td>모바일 가로 넘침, 키보드 이동, 현재 메뉴 표시, 이미지 대체 처리</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="block">
+      <h3>학습 내용과 한계</h3>
+      <p>반복되는 HTML을 공통 컴포넌트로 분리하고, 화면에 보이는 내용을 상태와 연결하는 방법을 적용하였다. 메뉴 데이터와 화면 구조를 분리해 수정 범위를 줄였으며, 기존 정적 페이지에 분류·검색·입력 확인 기능을 더하였다.</p>
+      <p>주문·결제·회원 관리와 문의 접수 서버는 구현 범위에 포함하지 않는다. 사진은 외부 URL을 사용하므로 네트워크 상태에 따라 표시가 달라질 수 있으며, 이미지 오류 시 대체 표시로 콘텐츠를 유지한다.</p>
+    </div>
+    <div class="block">
+      <h3>자료와 출처</h3>
+      <ul class="sources">
+        <li>기존 과제 소스와 보고서: <a href="https://github.com/ddddddddddkim/2601110282-">github.com/ddddddddddkim/2601110282-</a></li>
+        <li>이번 React 구현 저장소: <a href="https://github.com/ddddddddddkim/web2">github.com/ddddddddddkim/web2</a></li>
+        <li>카페·커피 사진: 기존 Unsplash 이미지 URL (<code>images.unsplash.com</code>) · 음료·디저트 그림: 직접 작성한 SVG 일러스트</li>
+        <li>React 공식 문서: <a href="https://react.dev/learn">react.dev/learn</a> · MDN 웹 문서: <a href="https://developer.mozilla.org/ko/">developer.mozilla.org/ko/</a></li>
+      </ul>
+    </div>
+    <div class="footer"><span>웹프로그래밍활용 · 김동현</span><span>08 / 08</span></div>
+  </section>
+</body>
+</html>

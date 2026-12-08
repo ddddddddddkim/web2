@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+# DH BREW · React 기말고사 과제
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+1학기 웹프로그래밍기초에서 제작한 **DH BREW 가상 카페 홈페이지**의 홈·메뉴·방문/문의 3페이지를 React 함수형 컴포넌트로 다시 구현했습니다.
 
-## Available Scripts
+- 교과목: 웹프로그래밍활용
+- 담당교수: 민경주
+- 학과: 인공지능소프트웨어
+- 학번 / 성명: 2601110282 / 김동현
+- 제출 저장소: https://github.com/ddddddddddkim/web2
+- 1학기 원본: https://github.com/ddddddddddkim/2601110282-
+- 제출 커밋 메시지: `★ 기말고사과제 ★`
 
-In the project directory, you can run:
+## 실행
 
-### `npm start`
+Node.js와 npm이 설치된 환경에서 다음을 실행합니다.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+npm ci
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+기본 주소는 `http://localhost:3000`입니다. 기존 수업 예제는 `src/01`부터 `src/14`까지의 폴더에 보존했습니다. 현재 진입점 `src/index.js`는 기말과제 `App`을 표시합니다.
 
-### `npm test`
+## 구현 페이지
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| 주소 | 주요 내용 | React / UI 구현 |
+| --- | --- | --- |
+| `/#/` | 카페 소개, 추천 메뉴, 방문 정보 | 공통 컴포넌트와 메뉴 데이터 재사용 |
+| `/#/menu` | 커피·음료·디저트 총 12개 메뉴 | 카테고리 및 한·영 검색, 결과 수, 초기화, 빈 결과 안내 |
+| `/#/contact` | 주소·운영시간·문의 폼 | 제어 입력, 필수값/이메일 검증, 작성 내용 미리보기 |
 
-### `npm run build`
+모든 화면은 함수형 컴포넌트로 구현했습니다. 공통 헤더·푸터·메뉴 카드를 분리하고 `props`, `useState`, `useEffect`, 배열의 `map`/`filter`를 사용했습니다. 해시 주소를 사용하므로 정적 서버에서도 페이지 직접 열기와 새로고침이 가능합니다. 화면 너비에 따라 배치를 바꾸며, 키보드 포커스·입력 레이블·현재 메뉴 표시를 제공합니다.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+카페와 연락처는 원본 과제의 가상 설정입니다. 문의 폼은 **작성 내용 확인용**이며 서버 전송·메일 발송·저장 기능은 없습니다. 카페·커피 사진은 원본 Unsplash 이미지를 사용하며 네트워크 연결이 필요합니다. 음료·디저트는 직접 작성한 SVG 일러스트로 표시합니다. 사진 로드 실패 시에도 대체 일러스트가 나타납니다.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 빌드와 검증
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```sh
+npm run build
+npm test -- --watchAll=false --runInBand
+```
 
-### `npm run eject`
+브라우저 검증과 보고서 재생성은 앱 서버를 실행한 상태에서 진행합니다.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```sh
+# 시스템 Chromium이 없다면 최초 1회 설치
+npx playwright install chromium
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# 다른 터미널에서 npm start 실행 후
+npm run report
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`APP_URL`로 앱 주소를, `CHROMIUM_PATH`로 브라우저 실행 파일을 지정할 수 있습니다. 기본 앱 주소는 `http://127.0.0.1:3000`입니다. 보고서 재생성에는 한글 글꼴(예: Noto Sans CJK KR)이 필요합니다.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 보고서
 
-## Learn More
+- 제출 파일: [2601110282_김동현_웹프로그래밍활용_기말과제.pdf](report/2601110282_김동현_웹프로그래밍활용_기말과제.pdf)
+- 편집 가능한 원본: [report.html](report/report.html)
+- 실제 구현 화면: [screenshots](report/screenshots)
+- 표지에는 제목, GitHub 주소, 교과목명, 담당교수, 학과명, 학번, 성명을 기재하고 날짜는 넣지 않았습니다.
+- 본문에는 주제 선정 이유, 각 구현 페이지의 화면 캡처, 기술과 UI 편의성, 반응형 화면, 검증 및 구현 범위를 설명했습니다.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+PDF 파일을 수업 제출란에 업로드해야 제출이 완료됩니다. 공지의 마감은 **12월 10일(목) 자정 전**입니다.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 원본과 자료 출처
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1학기 원본 `2601110282-`의 HTML, CSS, 기존 보고서를 바탕으로 카페 주제, 메뉴 12종과 가격, 매장 정보를 유지했습니다. 원본 기준 커밋은 `a7e3d839a7982a56e163db677f2cd5ebf4affd7f`입니다. 사진은 원본 HTML/CSS에 기재된 Unsplash 주소를 바탕으로 사용합니다.

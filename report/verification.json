@@ -1,0 +1,21 @@
+{
+  "result": "passed",
+  "checks": [
+    "페이지 이동 및 메뉴 직접 주소 새로고침",
+    "키보드 본문 바로가기 및 페이지 유지",
+    "12종 메뉴, 카테고리 필터, 한·영 검색, 빈 결과 및 초기화",
+    "브라우저 뒤로·앞으로 이동",
+    "필수 입력·공백·이메일 검증 및 실제 발송 없는 문의 미리보기",
+    "360·390·768·1440px에서 3페이지 가로 넘침 없음",
+    "브라우저 JavaScript 실행 오류 없음",
+    "보고서 이미지 로드 및 A4 페이지 넘침 검사"
+  ],
+  "screenshots": [
+    "contact-desktop.png",
+    "home-desktop.png",
+    "menu-desktop.png",
+    "menu-filter.png",
+    "mobile-home.png",
+    "mobile-menu.png"
+  ]
+}

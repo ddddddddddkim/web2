@@ -1,0 +1,117 @@
+// 1학기 DH BREW 홈페이지의 메뉴와 가격을 재사용합니다.
+export const menuItems = [
+  {
+    id: "americano",
+    category: "coffee",
+    name: "Americano",
+    koreanName: "아메리카노",
+    description: "깊고 진한 향이 매력적인 시그니처 아메리카노",
+    price: 4500,
+    image: "photo-1509042239860-f550ce710b93",
+    tag: "SIGNATURE",
+  },
+  {
+    id: "cafe-latte",
+    category: "coffee",
+    name: "Cafe Latte",
+    koreanName: "카페라떼",
+    description: "부드러운 우유와 에스프레소의 만남",
+    price: 5000,
+    image: "photo-1572442388796-11668a67e53d",
+  },
+  {
+    id: "vanilla-latte",
+    category: "coffee",
+    name: "Vanilla Latte",
+    koreanName: "바닐라라떼",
+    description: "달콤한 바닐라와 부드러운 우유의 조화",
+    price: 5500,
+    image: "photo-1517256064527-09c73fc73e38",
+    tag: "BEST",
+  },
+  {
+    id: "cold-brew",
+    category: "coffee",
+    name: "Cold Brew",
+    koreanName: "콜드브루",
+    description: "12시간 저온 추출한 부드러운 콜드브루",
+    price: 5500,
+    image: "photo-1485808191679-5f86510681a2",
+  },
+  {
+    id: "hot-chocolate",
+    category: "beverage",
+    name: "Hot Chocolate",
+    koreanName: "핫초코",
+    description: "벨기에산 초콜릿을 사용한 따뜻한 핫초코",
+    price: 6000,
+  },
+  {
+    id: "grapefruit-ade",
+    category: "beverage",
+    name: "Grapefruit Ade",
+    koreanName: "자몽에이드",
+    description: "상큼한 자몽이 가득한 시원한 에이드",
+    price: 6500,
+  },
+  {
+    id: "yuja-tea",
+    category: "beverage",
+    name: "Yuja Tea",
+    koreanName: "유자차",
+    description: "국산 유자로 만든 향긋하고 따뜻한 차",
+    price: 5500,
+  },
+  {
+    id: "lemonade",
+    category: "beverage",
+    name: "Lemonade",
+    koreanName: "레모네이드",
+    description: "직접 짜낸 레몬으로 만든 홈메이드 레모네이드",
+    price: 6000,
+  },
+  {
+    id: "cheesecake",
+    category: "dessert",
+    name: "Basque Cheesecake",
+    koreanName: "바스크 치즈케이크",
+    description: "겉은 진하고 속은 부드러운 바스크식 치즈케이크",
+    price: 6500,
+    tag: "HOMEMADE",
+  },
+  {
+    id: "brownie",
+    category: "dessert",
+    name: "Brownie",
+    koreanName: "브라우니",
+    description: "진한 다크초콜릿을 담은 홈메이드 브라우니",
+    price: 5000,
+  },
+  {
+    id: "croffle",
+    category: "dessert",
+    name: "Croffle",
+    koreanName: "크로플",
+    description: "바삭한 크로플과 달콤한 아이스크림",
+    price: 7500,
+  },
+  {
+    id: "madeleine",
+    category: "dessert",
+    name: "Madeleine",
+    koreanName: "마들렌",
+    description: "버터 향 가득한 클래식 마들렌",
+    price: 3500,
+  },
+];
+
+export const categories = [
+  { id: "all", label: "전체", english: "ALL" },
+  { id: "coffee", label: "커피", english: "COFFEE" },
+  { id: "beverage", label: "음료", english: "BEVERAGE" },
+  { id: "dessert", label: "디저트", english: "DESSERT" },
+];
+
+export function imageUrl(photo, width = 800) {
+  return `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=${width}&q=85`;
+}
